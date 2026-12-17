@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | NinjaLens for PoE 2</title>
+  <meta name="description" content="Privacy Policy for NinjaLens for PoE 2 browser extension: 100% client-side, zero telemetry, zero personal data collection.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon32.png?v=1.6.0">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .policy-wrap { max-width: 780px; margin: 0 auto; padding: 120px 24px 80px; }
+    .policy-card { border: 1px solid rgba(255,255,255,0.1); background: rgba(18,16,14,0.85); padding: 36px; }
+    .policy-kicker { font-family: "Geist Mono", monospace; font-size: 12px; letter-spacing: 0.12em; color: #d89b44; text-transform: uppercase; margin-bottom: 12px; }
+    .policy-title { font-size: 32px; font-weight: 600; color: #f4f1ea; margin: 0 0 8px; }
+    .policy-meta { font-family: "Geist Mono", monospace; font-size: 13px; color: #9c9488; margin-bottom: 28px; }
+    .policy-card h2 { font-size: 18px; color: #f4f1ea; margin: 28px 0 10px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .policy-card p, .policy-card li { font-size: 15px; line-height: 1.7; color: #c7c0b6; }
+    .policy-card ul { padding-left: 20px; margin: 10px 0; }
+    .policy-card a { color: #d89b44; text-decoration: none; }
+    .policy-card a:hover { text-decoration: underline; }
+    .policy-back { display: inline-block; margin-bottom: 24px; font-family: "Geist Mono", monospace; font-size: 13px; color: #d89b44; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="policy-wrap">
+    <a class="policy-back" href="/">&larr; Back to NinjaLens for PoE 2</a>
+    <article class="policy-card">
+      <div class="policy-kicker">PRIVACY POLICY</div>
+      <h1 class="policy-title">NinjaLens for PoE 2</h1>
+      <div class="policy-meta">Effective Date: December 17, 2026 &middot; Version 1.6.0 &middot; MIT Open Source</div>
+
+      <p><strong>Summary:</strong> NinjaLens for PoE 2 runs 100% locally in your browser. It does not collect, store, transmit, or sell any personal data, account credentials, browsing history, or telemetry.</p>
+
+      <h2>1. Data Collection</h2>
+      <p>NinjaLens does <strong>not</strong> collect any personal or technical data. Specifically:</p>
+      <ul>
+        <li>No analytics, crash reports, tracking pixels, or advertising SDKs.</li>
+        <li>No access to your Path of Exile login cookies, session tokens, or account credentials.</li>
+        <li>No external backend servers operated by the developer.</li>
+      </ul>
+
+      <h2>2. Browser Permissions &amp; Why They Are Needed</h2>
+      <ul>
+        <li><strong>Host access (<code>https://poe.ninja/*</code>):</strong> Used strictly to read publicly visible Path of Exile 2 build pages on <code>poe.ninja</code> and render local overlays (Weapon Set Spirit, Stash Regex, Stat &amp; Resistance What-If, Anoints, Runes, and Compare Tray).</li>
+        <li><strong>Local storage (<code>storage</code>):</strong> Used strictly to save your own preferences on your device (selected UI language, pinned reference builds, filter presets, shopping checklist ticks, and recent build history). This data never leaves your browser.</li>
+      </ul>
+
+      <h2>3. Network Requests</h2>
+      <p>The extension only reads the public <code>poe.ninja</code> page you are viewing (and public Path of Building export text already embedded on that page) and optionally checks the public GitHub Releases endpoint (<code>https://api.github.com/repos/nousx/ninjalens-poe2/releases/latest</code>) once per day to notify users of new extension versions when installed outside a store. No user identifiers or page data are sent in that request.</p>
+
+      <h2>4. Third-Party Links</h2>
+      <p>Clicking trade links opens official Path of Exile 2 Trade search pages in a new tab using item/gem names from the public build page. Standard privacy policies of those external websites apply once you visit them.</p>
+
+      <h2>5. Open Source &amp; Contact</h2>
+      <p>The complete, unobfuscated source code is publicly auditable under the MIT License at <a href="https://github.com/nousx/ninjalens-poe2" target="_blank" rel="noopener">github.com/nousx/ninjalens-poe2</a>. For questions or privacy inquiries, please open an issue on GitHub or visit <a href="https://xspectrum.dev" target="_blank" rel="noopener">xspectrum.dev</a>.</p>
+    </article>
+  </main>
+</body>
+</html>

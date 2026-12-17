@@ -173,19 +173,21 @@ function main() {
       `[OK] Chromium: ${path.relative(ROOT_DIR, chromiumZip)} (${chromiumKb} KB, ${chromiumInfo.entryCount} files)`
     );
 
-    // 2. Firefox MV3 package
+    // 2. Firefox MV3 package (AMO 2025/2026 compliant)
     const firefoxStage = path.join(stageRoot, "firefox");
     copyFilteredDir(EXT_DIR, firefoxStage);
     const firefoxManifest = {
       ...baseManifest,
       background: {
         scripts: ["src/background.js"],
-        service_worker: "src/background.js",
       },
       browser_specific_settings: {
         gecko: {
           id: "ninjalens-poe2@xspectrum.dev",
-          strict_min_version: "113.0",
+          strict_min_version: "140.0",
+          data_collection_permissions: {
+            required: ["none"],
+          },
         },
       },
     };
