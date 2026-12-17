@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NinjaLens for PoE 2 | Precision poe.ninja Build Companion</title>
+  <meta name="description" content="Weapon Set Spirit tracking, exact-tier Stash Regex, interactive Stat &amp; Resistance What-If simulation, and Patch 1.0 Anoint recipes right inside poe.ninja for Path of Exile 2.">
+  <meta name="theme-color" content="#0b0a09">
+
+  <link rel="canonical" href="https://ninja.xspectrum.dev/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ninja.xspectrum.dev/">
+  <meta property="og:title" content="NinjaLens for PoE 2 | Precision poe.ninja Build Companion">
+  <meta property="og:description" content="Weapon Set Spirit tracking, exact-tier Stash Regex, interactive Stat &amp; Resistance What-If simulation, and Patch 1.0 Anoint recipes right inside poe.ninja.">
+  <meta property="og:image" content="https://ninja.xspectrum.dev/assets/og-card.png?v=1.6.0">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NinjaLens for PoE 2">
+  <meta name="twitter:description" content="Read every Path of Exile 2 build on poe.ninja with optical clarity.">
+  <meta name="twitter:image" content="https://ninja.xspectrum.dev/assets/og-card.png?v=1.6.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icon32.png?v=1.6.0">
+  <link rel="apple-touch-icon" sizes="128x128" href="./assets/icon128.png?v=1.6.0">
+  <link rel="stylesheet" href="./css/styles.css?v=1.6.0">
+</head>
+<body>
+  <!-- Sticky Minimal Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="NinjaLens for PoE 2">
+        <img class="brand-mark" src="./assets/icon128.png?v=1.6.0" alt="NinjaLens" width="26" height="26">
+        <span class="brand-name">NinjaLens</span>
+        <span class="brand-version" data-release-version>v1.6.0</span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Primary">
+        <a class="topbar-link" href="#workbench" data-i18n="nav_workbench">Workbench</a>
+        <a class="topbar-link" href="#features" data-i18n="nav_capabilities">Capabilities</a>
+        <a class="topbar-link" href="#install" data-i18n="nav_install">Install Guide</a>
+        <a class="topbar-link" href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <!-- Custom 12-Language Dropdown Menu (No native select) -->
+        <div class="lang-dropdown" id="langDropdown">
+          <button
+            type="button"
+            class="lang-trigger"
+            id="langTrigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="langListbox"
+            data-i18n-aria="lang_aria"
+          >
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+              <path d="M2 12h20"></path>
+            </svg>
+            <span class="lang-trigger-label" id="langTriggerLabel">English</span>
+            <svg class="icon-sm lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+
+          <div class="lang-popover" id="langPopover" role="presentation">
+            <ul class="lang-list" id="langListbox" role="listbox" tabindex="-1" aria-label="Language"></ul>
+          </div>
+        </div>
+
+        <a class="btn-compact" href="#install" id="navDownloadBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span data-i18n="nav_download">Download</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Editorial Hero Section -->
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-prism-wrap" id="heroPrismWrap" aria-hidden="true">
+        <img
+          class="hero-prism-img"
+          src="./assets/hero-prism.png?v=1.6.0"
+          alt=""
+          loading="eager"
+          onerror="this.parentElement.classList.add('is-missing')"
+        >
+        <div class="hero-prism-vignette"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_eyebrow">PATH OF EXILE 2 · POE.NINJA COMPANION</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="hero_title">Read every PoE 2 build with optical clarity.</h1>
+
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            Decode Weapon Set Spirit, copy exact-tier Stash Regex, simulate resistance swaps, and inspect Patch 1.0 Anoint recipes directly inside poe.ninja.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn-primary" href="https://github.com/nousx/ninjalens-poe2/releases/latest" id="downloadChromiumBtn" rel="noopener noreferrer">
+              <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="4"></circle>
+                <line x1="21.17" y1="8" x2="12" y2="8"></line>
+                <line x1="3.95" y1="6.06" x2="8.54" y2="14"></line>
+                <line x1="10.88" y1="21.94" x2="15.46" y2="14"></line>
+              </svg>
+              <span class="btn-stack">
+                <span class="btn-title" data-i18n="hero_cta_chromium">Download for Chromium</span>
+                <span class="btn-sub" data-i18n="hero_cta_chromium_sub">Chrome · Brave · Edge · Opera GX</span>
+              </span>
+            </a>
+
+            <a class="btn-secondary" href="https://github.com/nousx/ninjalens-poe2/releases/latest" id="downloadFirefoxBtn" rel="noopener noreferrer">
+              <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+              <span class="btn-stack">
+                <span class="btn-title" data-i18n="hero_cta_firefox">Download for Firefox</span>
+                <span class="btn-sub" data-i18n="hero_cta_firefox_sub">Firefox 113+ MV3</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="hero-sub-row">
+            <a class="btn-ghost-link" href="#install">
+              <span data-i18n="hero_cta_guide">View Install Steps</span>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+
+            <span class="release-pill">
+              <span data-i18n="hero_release_label">Latest Release</span>
+              <strong data-release-version>v1.6.0</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- Horizontal Specification Rail -->
+        <div class="spec-rail" role="list">
+          <div class="spec-item" role="listitem">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+            </svg>
+            <span data-i18n="hero_spec_1">Zero External Servers</span>
+          </div>
+          <div class="spec-item" role="listitem">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+            <span data-i18n="hero_spec_2">MIT Open Source</span>
+          </div>
+          <div class="spec-item" role="listitem">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20"></path>
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+            </svg>
+            <span data-i18n="hero_spec_3">12 Languages</span>
+          </div>
+          <div class="spec-item" role="listitem">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span data-i18n="hero_spec_4">Instant PoB 2 Decode</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Feature Workbench -->
+    <section class="section" id="workbench">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span data-i18n="wb_eyebrow">INTERACTIVE WORKBENCH</span>
+            </div>
+            <h2 class="section-title" data-i18n="wb_title">Inspect real NinjaLens modules live.</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="wb_subtitle">
+            Switch views below to test Weapon Set filtering, exact-tier regex copying, live resistance math, and shopping checklists without leaving this page.
+          </p>
+        </div>
+
+        <div class="workbench-shell">
+          <div class="workbench-tabs" role="tablist" aria-label="Workbench Modules">
+            <button type="button" class="wb-tab" role="tab" id="tab-sets" aria-selected="true" aria-controls="panel-sets" data-wb-tab="sets">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
+                <path d="m2 17 10 5 10-5"></path>
+                <path d="m2 12 10 5 10-5"></path>
+              </svg>
+              <span data-i18n="wb_tab_sets">Weapon Sets &amp; Stash Regex</span>
+            </button>
+
+            <button type="button" class="wb-tab" role="tab" id="tab-whatif" aria-selected="false" aria-controls="panel-whatif" data-wb-tab="whatif">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="1" y1="14" x2="7" y2="14"></line>
+                <line x1="9" y1="8" x2="15" y2="8"></line>
+                <line x1="17" y1="16" x2="23" y2="16"></line>
+              </svg>
+              <span data-i18n="wb_tab_whatif">Stat &amp; Resistance What-If</span>
+            </button>
+
+            <button type="button" class="wb-tab" role="tab" id="tab-anoint" aria-selected="false" aria-controls="panel-anoint" data-wb-tab="anoint">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 2v7.31"></path>
+                <path d="M14 9.3V1.99"></path>
+                <path d="M8.5 2h7"></path>
+                <path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path>
+                <path d="M5.52 16h12.96"></path>
+              </svg>
+              <span data-i18n="wb_tab_anoint">Anoint, Runes &amp; Shopping List</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Weapon Sets & Stash Regex -->
+          <div class="wb-panel" id="panel-sets" role="tabpanel" aria-labelledby="tab-sets">
+            <div class="wb-toolbar">
+              <div class="filter-pills" id="setFilterPills"></div>
+              <button type="button" class="btn-regex-all" id="copyAllRegexBtn">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <span data-i18n="wb_copy_all_regex">Copy Active Supports Regex</span>
+              </button>
+            </div>
+
+            <div class="spirit-strip" id="spiritStrip"></div>
+            <div class="skills-grid" id="skillsGrid"></div>
+          </div>
+
+          <!-- Panel 2: Stat & Resistance What-If -->
+          <div class="wb-panel" id="panel-whatif" role="tabpanel" aria-labelledby="tab-whatif" hidden>
+            <div class="whatif-top">
+              <p class="whatif-hint" data-i18n="wb_whatif_hint">
+                Uncheck any equipped piece to simulate swapping or removing it from the build.
+              </p>
+              <div class="whatif-actions">
+                <span class="whatif-count" id="whatifCount">6 / 6</span>
+                <button type="button" class="btn-reset" id="whatifResetBtn">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                    <path d="M3 3v5h5"></path>
+                  </svg>
+                  <span data-i18n="wb_whatif_reset">Reset Gear</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="kpi-grid" id="whatifKpiGrid"></div>
+
+            <div class="whatif-table-wrap">
+              <table class="whatif-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="wb_col_item">Equipped Item</th>
+                    <th data-i18n="wb_col_slot">Slot</th>
+                    <th data-i18n="wb_col_res">Resistances</th>
+                    <th data-i18n="wb_col_attr">Attributes &amp; Spirit</th>
+                  </tr>
+                </thead>
+                <tbody id="whatifTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Panel 3: Anoint, Runes & Shopping List -->
+          <div class="wb-panel" id="panel-anoint" role="tabpanel" aria-labelledby="tab-anoint" hidden>
+            <div class="anoint-layout">
+              <div class="anoint-col">
+                <div class="sub-panel">
+                  <h3 class="sub-panel-title" data-i18n="wb_anoint_title">Amulet Anoint Recipe</h3>
+                  <div class="notable-name" data-i18n="wb_anoint_notable">Core of the Guardian</div>
+                  <p class="notable-note" data-i18n="wb_anoint_note">Patch 1.0 official 3-bottle Liquid Emotion distill order</p>
+                  <div class="emotion-row" id="emotionRow"></div>
+                </div>
+
+                <div class="sub-panel">
+                  <h3 class="sub-panel-title" data-i18n="wb_runes_title">Aggregated Socket Runes</h3>
+                  <div class="rune-list" id="runeList"></div>
+                </div>
+              </div>
+
+              <div class="anoint-col">
+                <div class="sub-panel">
+                  <h3 class="sub-panel-title" data-i18n="wb_cost_title">Build Cost Estimate</h3>
+                  <div class="cost-figures">
+                    <span class="cost-main">~14.5 Divine</span>
+                    <span class="cost-alt">~1,885 Exalted</span>
+                  </div>
+                  <p class="cost-note" data-i18n="wb_cost_disclaimer">
+                    Indicative baseline from standard trade ratios. Excludes mirror-tier rares and corrupted implicits.
+                  </p>
+                </div>
+
+                <div class="sub-panel">
+                  <h3 class="sub-panel-title">
+                    <span data-i18n="wb_shop_title">Interactive Shopping Checklist</span>
+                    <span id="shopProgressText">1 / 5</span>
+                  </h3>
+                  <div class="shop-progress-track">
+                    <div class="shop-progress-fill" id="shopProgressFill" style="width: 20%;"></div>
+                  </div>
+                  <ul class="shop-list" id="shopList"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Capabilities Specification Index -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span data-i18n="cap_eyebrow">CAPABILITIES SPECIFICATION</span>
+            </div>
+            <h2 class="section-title" data-i18n="cap_title">Six surgical instruments built for poe.ninja.</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="cap_subtitle">
+            Every module decodes directly from the character payload in your browser with zero external backend calls.
+          </p>
+        </div>
+
+        <div class="cap-grid">
+          <article class="cap-row">
+            <span class="cap-num">01</span>
+            <div>
+              <h3 class="cap-title" data-i18n="cap_01_title">Weapon Set I / II / III &amp; Spirit</h3>
+              <p class="cap-desc" data-i18n="cap_01_desc">Separates every skill group by active Weapon Set assignment and calculates exact Spirit reservation per set so swap setups never overflow.</p>
+            </div>
+          </article>
+
+          <article class="cap-row">
+            <span class="cap-num">02</span>
+            <div>
+              <h3 class="cap-title" data-i18n="cap_02_title">Exact-Tier Stash Regex</h3>
+              <p class="cap-desc" data-i18n="cap_02_desc">Generates exact-tier Path of Exile 2 stash search expressions for every support gem group and copies them in one click without regex syntax mistakes.</p>
+            </div>
+          </article>
+
+          <article class="cap-row">
+            <span class="cap-num">03</span>
+            <div>
+              <h3 class="cap-title" data-i18n="cap_03_title">Stat &amp; Resistance What-If</h3>
+              <p class="cap-desc" data-i18n="cap_03_desc">Toggle individual gear pieces off to inspect exact STR, DEX, INT, Spirit, and elemental resistance deltas before spending currency on an upgrade.</p>
+            </div>
+          </article>
+
+          <article class="cap-row">
+            <span class="cap-num">04</span>
+            <div>
+              <h3 class="cap-title" data-i18n="cap_04_title">Patch 1.0 Anoint &amp; Equipment Strip</h3>
+              <p class="cap-desc" data-i18n="cap_04_desc">Resolves official Patch 1.0 Liquid Emotion bottle recipes, aggregates every Rune and Soul Core across all sockets, and builds a live shopping checklist.</p>
+            </div>
+          </article>
+
+          <article class="cap-row">
+            <span class="cap-num">05</span>
+            <div>
+              <h3 class="cap-title" data-i18n="cap_05_title">Build Diff &amp; Side-by-Side Compare</h3>
+              <p class="cap-desc" data-i18n="cap_05_desc">Pin any reference character and compare skills, gear slots, passive keystones, and stat breakpoints side by side against other ladder builds.</p>
+            </div>
+          </article>
+
+          <article class="cap-row">
+            <span class="cap-num">06</span>
+            <div>
+              <h3 class="cap-title" data-i18n="cap_06_title">Dual-Currency Economy &amp; Update Notifier</h3>
+              <p class="cap-desc" data-i18n="cap_06_desc">Displays Divine and Exalted equivalents with transparent trade caveats, alongside a lightweight non-intrusive GitHub release notifier.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Step-by-Step Installation & Update Guide -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span data-i18n="inst_eyebrow">VISUAL INSTALLATION GUIDE</span>
+            </div>
+            <h2 class="section-title" data-i18n="inst_title">Install locally in under one minute.</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="inst_subtitle">
+            Select your browser below for exact steps, one-click URL copy, and annotated visual markers.
+          </p>
+        </div>
+
+        <div class="browser-tabs" role="tablist" aria-label="Browser Selection" id="browserTabs">
+          <button type="button" class="browser-tab" role="tab" aria-selected="true" data-browser="chrome">Chrome</button>
+          <button type="button" class="browser-tab" role="tab" aria-selected="false" data-browser="brave">Brave</button>
+          <button type="button" class="browser-tab" role="tab" aria-selected="false" data-browser="edge">Edge</button>
+          <button type="button" class="browser-tab" role="tab" aria-selected="false" data-browser="opera">Opera GX</button>
+          <button type="button" class="browser-tab" role="tab" aria-selected="false" data-browser="firefox">Firefox</button>
+        </div>
+
+        <div class="install-url-bar">
+          <div class="install-url-left">
+            <span class="install-url-tag" data-i18n="inst_url_label">Browser Extensions Page</span>
+            <code class="install-url-code" id="installUrlCode">chrome://extensions</code>
+          </div>
+          <button type="button" class="btn-copy-regex" id="copyInstallUrlBtn">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+            </svg>
+            <span data-i18n="inst_copy_url">Copy URL</span>
+          </button>
+        </div>
+
+        <div class="install-grid">
+          <ol class="install-steps" id="installStepsList"></ol>
+
+          <div class="install-diagram-frame" id="installDiagramWrap" aria-live="polite"></div>
+        </div>
+
+        <!-- How to Update Without Losing Data -->
+        <div class="update-box">
+          <div class="update-box-head">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+            <h3 class="update-box-title" data-i18n="inst_update_title">How to Update Without Losing Data</h3>
+          </div>
+          <ol class="update-list">
+            <li class="update-item">
+              <span class="update-idx">01</span>
+              <span data-i18n="inst_update_s1">Extract the new release ZIP directly over the same local folder, replacing existing files.</span>
+            </li>
+            <li class="update-item">
+              <span class="update-idx">02</span>
+              <span data-i18n="inst_update_s2">Open your browser extensions page and click the circular Reload icon on the NinjaLens card.</span>
+            </li>
+            <li class="update-item">
+              <span class="update-idx">03</span>
+              <span data-i18n="inst_update_s3">All Pinned Builds, Presets, Build History, and Language preferences remain safely preserved in browser storage.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Guarantee & Accordion FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span data-i18n="faq_eyebrow">PRIVACY &amp; QUESTIONS</span>
+            </div>
+            <h2 class="section-title" data-i18n="faq_title">Transparent architecture, zero telemetry.</h2>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-panel-1">
+              <span data-i18n="faq_q1">Does NinjaLens touch my Path of Exile account or cookies?</span>
+              <svg class="icon-lg faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-panel-1">
+              <p class="faq-answer" data-i18n="faq_a1">No. NinjaLens runs 100% client-side inside your browser. It requests only local storage permission and host access to poe.ninja, never reads Path of Exile login cookies, and never sends data to external servers.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2">
+              <span data-i18n="faq_q2">Why is it distributed via GitHub Releases before Chrome Web Store?</span>
+              <svg class="icon-lg faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-panel-2" hidden>
+              <p class="faq-answer" data-i18n="faq_a2">Releasing first via open-source GitHub packages lets PoE 2 players receive same-day Patch 1.0 updates without store review delays while keeping every single line of code publicly auditable under the MIT License.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3">
+              <span data-i18n="faq_q3">Does updating delete my pinned builds or saved presets?</span>
+              <svg class="icon-lg faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-panel-3" hidden>
+              <p class="faq-answer" data-i18n="faq_a3">No. As long as you overwrite the same extracted folder and click Reload in your extensions page, your extension ID stays unchanged and all pinned builds, presets, history, and language settings persist.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4">
+              <span data-i18n="faq_q4">Which desktop browsers are supported?</span>
+              <svg class="icon-lg faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-panel-4" hidden>
+              <p class="faq-answer" data-i18n="faq_a4">All modern Chromium browsers (Google Chrome, Brave, Microsoft Edge, Opera GX, Vivaldi, and Arc) as well as Mozilla Firefox 113+ with Manifest V3 support.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Editorial Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand">
+          <img class="brand-mark" src="./assets/icon128.png?v=1.6.0" alt="NinjaLens" width="24" height="24">
+          <span class="brand-name">NinjaLens for PoE 2</span>
+          <span class="brand-version" data-release-version>v1.6.0</span>
+        </div>
+
+        <div class="footer-meta">
+          <a class="footer-link" href="https://github.com/nousx/ninjalens-poe2" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span class="footer-dot" aria-hidden="true">·</span>
+          <span>
+            <span data-i18n="footer_powered">Powered by</span>
+            <a class="footer-link" href="https://xspectrum.dev/" target="_blank" rel="noopener noreferrer">SpecTruM</a>
+          </span>
+          <span class="footer-dot" aria-hidden="true">·</span>
+          <span data-i18n="footer_license">MIT Open Source License</span>
+        </div>
+      </div>
+
+      <p class="footer-disclaimer" data-i18n="footer_disclaimer">
+        NinjaLens is an independent community fan tool and is not affiliated with, endorsed by, or sponsored by Grinding Gear Games or poe.ninja.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <div class="toast-body">
+      <span class="toast-title" id="toastTitle"></span>
+      <span class="toast-code" id="toastCode"></span>
+    </div>
+  </div>
+
+  <script src="./js/i18n.js?v=1.6.0"></script>
+  <script src="./js/app.js?v=1.6.0"></script>
+</body>
+</html>

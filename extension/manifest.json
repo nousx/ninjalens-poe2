@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "NinjaLens for PoE 2",
+  "version": "1.6.0",
+  "homepage_url": "https://ninja.xspectrum.dev/",
+  "description": "QoL companion for poe.ninja (Path of Exile 2): Weapon Set I/II/III badges & filter, Stat & Resistance Breakdown with What-If simulator, per-skill Spirit cost, 1-click Copy & Trade2, Anoint & Rune summary, Build Cost, Build Diff, Compare Tray, Dual-Currency & 12-language UI.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://poe.ninja/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "NinjaLens for PoE 2",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://poe.ninja/poe2/*"
+      ],
+      "js": [
+        "data/anoints.js",
+        "data/spirit-costs.js",
+        "src/icons.js",
+        "src/i18n.js",
+        "src/pob-decoder.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/inline.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*.woff2"
+      ],
+      "matches": [
+        "https://poe.ninja/*"
+      ]
+    }
+  ]
+}

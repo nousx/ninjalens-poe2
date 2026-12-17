@@ -1,0 +1,420 @@
+/* NinjaLens for PoE 2 - Native poe.ninja Cool-Slate + Emerald Dark Theme (0px Sharp Geometry) */
+
+.nl-skills-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-radius: 0;
+  background: #19222b;
+  border: 1px solid #3f4d5a;
+  font-family: "Geist", "Anuphan", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.nl-skills-bar-left,
+.nl-skills-bar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.nl-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e5e8eb;
+  padding-right: 10px;
+  margin-right: 2px;
+  border-right: 1px solid #2b3641;
+}
+
+.nl-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 0;
+  border: 1px solid #2b3641;
+  background: #1d262f;
+  color: #9aa5b1;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  white-space: nowrap;
+}
+
+.nl-filter-btn:hover {
+  border-color: #3f4d5a;
+  color: #e5e8eb;
+  background: #2f3b46;
+}
+
+.nl-filter-btn.is-active {
+  background: #10b981;
+  border-color: #10b981;
+  color: #06130f;
+  font-weight: 700;
+}
+
+/* In-game PoE 2 Weapon Set Colors: Set I = Red, Set II = Green, Set III = Blue */
+.nl-ws-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+.nl-ws-dot-s1 { background: #ef4444; }
+.nl-ws-dot-s2 { background: #22c55e; }
+.nl-ws-dot-s3 { background: #3b82f6; }
+.nl-ws-dot-off { background: #768390; }
+
+.nl-filter-btn[data-nl-filter="s1"].is-active {
+  background: #2b1a20;
+  border-color: #ef4444;
+  border-left: 2px solid #ef4444;
+  color: #fca5a5;
+  font-weight: 600;
+}
+
+.nl-filter-btn[data-nl-filter="s2"].is-active {
+  background: #142a21;
+  border-color: #22c55e;
+  border-left: 2px solid #22c55e;
+  color: #86efac;
+  font-weight: 600;
+}
+
+.nl-filter-btn[data-nl-filter="s3"].is-active {
+  background: #152438;
+  border-color: #3b82f6;
+  border-left: 2px solid #3b82f6;
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.nl-filter-btn[data-nl-filter="off"].is-active {
+  background: #242e38;
+  border-color: #3f4d5a;
+  color: #cad1d8;
+  font-weight: 600;
+}
+
+.nl-filter-count {
+  font-family: "Geist Mono", "Anuphan", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  opacity: 0.8;
+  padding: 0 3px;
+  border-radius: 0;
+}
+
+.nl-bar-spirit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 0;
+  background: #221d11;
+  border: 1px solid #574518;
+  border-left: 2px solid #eab308;
+  color: #f5c451;
+  font-family: "Geist Mono", "Anuphan", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nl-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 0;
+  border: 1px solid #3f4d5a;
+  background: #242e38;
+  color: #cad1d8;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  white-space: nowrap;
+}
+
+.nl-action-btn:hover {
+  background: #0f2f25;
+  border-color: #10b981;
+  color: #a7f3d0;
+}
+
+/* Skill card header bar injected inside each skill box */
+.nl-skill-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 6px 7px 6px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid #2b3641;
+  font-family: "Geist", "Anuphan", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.nl-badge-row {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Segmented In-Game Weapon Set Indicator (Set I = Red, Set II = Green, Set III = Blue) */
+.nl-ws-group {
+  display: inline-flex;
+  align-items: center;
+  background: #131a20;
+  border: 1px solid #3f4d5a;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.nl-ws-prefix {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9aa5b1;
+  background: #1d262f;
+  border-right: 1px solid #2b3641;
+}
+
+.nl-ws-seg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  font-family: "Geist Mono", "Anuphan", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  border-right: 1px solid #2b3641;
+}
+
+.nl-ws-seg:last-child {
+  border-right: none;
+}
+
+.nl-ws-seg-1 {
+  background: rgba(239, 68, 68, 0.18);
+  color: #f87171;
+  box-shadow: inset 0 -2px 0 #ef4444;
+}
+
+.nl-ws-seg-2 {
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+  box-shadow: inset 0 -2px 0 #22c55e;
+}
+
+.nl-ws-seg-3 {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+  box-shadow: inset 0 -2px 0 #3b82f6;
+}
+
+.nl-ws-seg-all {
+  background: #1d262f;
+  color: #cad1d8;
+  box-shadow: inset 0 -2px 0 #768390;
+}
+
+.nl-ws-seg-off {
+  background: #23191d;
+  color: #9aa5b1;
+  box-shadow: inset 0 -2px 0 #576574;
+}
+
+/* Compact muted badges for unrestricted ALL or disabled OFF skills */
+.nl-ws-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 0;
+  font-family: "Geist Mono", "Anuphan", ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+}
+
+.nl-ws-all {
+  background: #1d262f;
+  color: #9aa5b1;
+  border: 1px solid #2b3641;
+}
+
+.nl-ws-off {
+  background: #23191d;
+  color: #768390;
+  border: 1px solid #3f4d5a;
+}
+
+/* Spirit reservation badge on persistent Spirit skill cards */
+.nl-spirit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 0;
+  font-family: "Geist Mono", "Anuphan", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+  background: #221d11;
+  border: 1px solid #574518;
+  border-left: 2px solid #eab308;
+  color: #f5c451;
+}
+
+.nl-slot-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 0;
+  font-family: "Geist Mono", "Anuphan", ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  background: #1d262f;
+  border: 1px solid #2b3641;
+  color: #9aa5b1;
+}
+
+.nl-group-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 0;
+  border: 1px solid #2b3641;
+  background: #1d262f;
+  color: #9aa5b1;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.nl-group-copy-btn:hover {
+  border-color: #10b981;
+  color: #a7f3d0;
+  background: #0f2f25;
+}
+
+/* Inline gem row copy & trade buttons */
+.nl-gem-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 6px;
+  opacity: 0.55;
+  transition: opacity 0.12s ease;
+}
+
+*:hover > .nl-gem-actions,
+.nl-gem-actions:hover {
+  opacity: 1;
+}
+
+.nl-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  border-radius: 0;
+  border: 1px solid #2b3641;
+  background: #1d262f;
+  color: #9aa5b1;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  text-decoration: none;
+}
+
+.nl-icon-btn:hover {
+  border-color: #10b981;
+  background: #0f2f25;
+  color: #a7f3d0;
+}
+
+.nl-icon-btn.is-copied {
+  border-color: #10b981;
+  background: #0f2f25;
+  color: #34d399;
+}
+
+/* Diff square indicator beside gem name when My Build is pinned */
+.nl-diff-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 0;
+  margin-right: 6px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.nl-diff-dot.is-have {
+  background: #22c55e;
+}
+
+.nl-diff-dot.is-miss {
+  background: #ef4444;
+}
+
+/* Hidden filtered card */
+.nl-skill-hidden {
+  display: none !important;
+}
+
+/* Economy dual-currency inline tag */
+.nl-dual-price {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 0;
+  font-family: "Geist Mono", "Anuphan", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #f0cb75;
+  background: #221d11;
+  border: 1px solid #52431d;
+  white-space: nowrap;
+}

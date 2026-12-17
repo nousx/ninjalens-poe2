@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NinjaLens OG Card Render</title>
+  <style>
+    @font-face {
+      font-family: 'Geist';
+      src: url('./fonts/geist-latin.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Geist Mono';
+      src: url('./fonts/geist-mono-latin.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Anuphan';
+      src: url('./fonts/anuphan-thai.woff2') format('woff2');
+      font-weight: 100 800;
+      font-style: normal;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: #0b0a09;
+      font-family: 'Geist', 'Anuphan', -apple-system, sans-serif;
+      color: #f3efe8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .og-card {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      background: #0b0a09;
+      overflow: hidden;
+    }
+
+    /* Subtle architectural grid texture on left */
+    .og-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(216, 155, 68, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(216, 155, 68, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(90deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 55%, transparent 78%);
+      -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 55%, transparent 78%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Right artwork: Wraeclast Relic Lens */
+    .og-art {
+      position: absolute;
+      top: -18px;
+      right: -135px;
+      width: 820px;
+      height: 666px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .og-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      filter: contrast(1.06) saturate(1.08);
+    }
+
+    /* Seamless Obsidian vignette mask blending art into left panel */
+    .og-art-mask {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        linear-gradient(90deg,
+          #0b0a09 0%,
+          #0b0a09 42%,
+          rgba(11, 10, 9, 0.90) 53%,
+          rgba(11, 10, 9, 0.36) 66%,
+          rgba(11, 10, 9, 0.06) 82%,
+          rgba(11, 10, 9, 0.38) 100%),
+        linear-gradient(180deg,
+          rgba(11, 10, 9, 0.45) 0%,
+          rgba(11, 10, 9, 0.0) 18%,
+          rgba(11, 10, 9, 0.0) 76%,
+          rgba(11, 10, 9, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    /* Hairline frame + forged amber corner brackets */
+    .og-frame {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid #26221d;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: #d89b44;
+      border-style: solid;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .corner.tl { top: 13px; left: 13px; border-width: 2px 0 0 2px; }
+    .corner.tr { top: 13px; right: 13px; border-width: 2px 2px 0 0; }
+    .corner.bl { bottom: 13px; left: 13px; border-width: 0 0 2px 2px; }
+    .corner.br { bottom: 13px; right: 13px; border-width: 0 2px 2px 0; }
+
+    /* Left editorial column */
+    .og-content {
+      position: relative;
+      z-index: 5;
+      width: 695px;
+      height: 100%;
+      padding: 40px 0 34px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Brand header */
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border: 1px solid #5a3e17;
+      background: #121110;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-name {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #f3efe8;
+      line-height: 1;
+    }
+
+    .version-pill {
+      font-family: 'Geist Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #e8b261;
+      background: #22190c;
+      border: 1px solid #5a3e17;
+      padding: 3px 8px;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+
+    .eyebrow {
+      font-family: 'Geist Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #d89b44;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Hero headline & subcopy */
+    .hero-block {
+      margin-top: 2px;
+    }
+
+    .headline {
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+      color: #f3efe8;
+      margin-bottom: 14px;
+    }
+
+    .headline .accent {
+      color: #e8b261;
+    }
+
+    .subcopy {
+      font-size: 16px;
+      line-height: 1.48;
+      color: #aba397;
+      max-width: 605px;
+    }
+
+    /* 2x2 feature details grid */
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px 14px;
+      width: 642px;
+    }
+
+    .feat {
+      background: rgba(18, 17, 16, 0.92);
+      border: 1px solid #28231d;
+      border-left: 2px solid #d89b44;
+      padding: 11px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .feat-icon {
+      width: 17px;
+      height: 17px;
+      color: #d89b44;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .feat-body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .feat-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f3efe8;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .feat-desc {
+      font-size: 12px;
+      color: #999186;
+      line-height: 1.35;
+    }
+
+    /* Bottom strip */
+    .footer-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      white-space: nowrap;
+      padding-top: 13px;
+      border-top: 1px solid #26221d;
+      width: 642px;
+      font-family: 'Geist Mono', monospace;
+      font-size: 10.8px;
+      color: #8f877c;
+      letter-spacing: 0.01em;
+    }
+
+    .footer-strip .sep {
+      color: #423a31;
+    }
+
+    .footer-strip .bright {
+      color: #e6dfd5;
+      font-weight: 600;
+    }
+
+    .footer-strip .gold {
+      color: #d89b44;
+    }
+
+    /* Right bottom compact HUD telemetry card */
+    .telemetry {
+      position: absolute;
+      right: 34px;
+      bottom: 34px;
+      width: 424px;
+      z-index: 6;
+      background: rgba(13, 12, 11, 0.93);
+      border: 1px solid #342d25;
+      border-top: 2px solid #d89b44;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tele-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Geist Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9b9388;
+    }
+
+    .tele-head .tag {
+      color: #e8b261;
+    }
+
+    .set-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .set-pill {
+      background: #161412;
+      border: 1px solid #2b251f;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+    }
+
+    .set-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #e6dfd5;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot.s1 { background: #f87171; }
+    .dot.s2 { background: #4ade80; }
+    .dot.s3 { background: #60a5fa; }
+
+    .set-val {
+      color: #a8a095;
+      font-size: 10.5px;
+    }
+
+    .res-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #24201b;
+      font-family: 'Geist Mono', monospace;
+      font-size: 10.5px;
+    }
+
+    .res-chip {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      background: #121110;
+      border: 1px solid #24201b;
+      padding: 4px 7px;
+    }
+
+    .res-chip .k { font-weight: 600; }
+    .res-chip .v { color: #f3efe8; font-weight: 600; }
+    .res-chip .ov { color: #4ade80; font-size: 9.5px; margin-left: 2px; }
+    .k.fire { color: #f87171; }
+    .k.cold { color: #60a5fa; }
+    .k.light { color: #facc15; }
+    .k.chaos { color: #c084fc; }
+  </style>
+</head>
+<body>
+  <div class="og-card" id="ogCard">
+    <div class="og-grid"></div>
+
+    <div class="og-art">
+      <img src="./assets/_og-art-tmp.png" alt="Wraeclast Relic Lens">
+    </div>
+    <div class="og-art-mask"></div>
+
+    <div class="og-frame"></div>
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <div class="og-content">
+      <div class="brand-row">
+        <img class="brand-icon" src="./assets/icon128.png" alt="NinjaLens Icon">
+        <div class="brand-meta">
+          <div class="brand-top">
+            <span class="brand-name">NinjaLens</span>
+            <span class="version-pill">v1.6.0</span>
+          </div>
+          <span class="eyebrow">Path of Exile 2 &middot; poe.ninja Companion</span>
+        </div>
+      </div>
+
+      <div class="hero-block">
+        <h1 class="headline">Read every PoE 2 build<br>on <span class="accent">poe.ninja</span> at a glance.</h1>
+        <p class="subcopy">Instant Path of Building decoding right inside poe.ninja. Per-set Spirit, exact-tier Stash Regex, live Stat &amp; Resistance What-Ifs, and Patch 1.0 Anoints.</p>
+      </div>
+
+      <div class="features">
+        <div class="feat">
+          <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <div class="feat-body">
+            <div class="feat-title">Weapon Sets &amp; Spirit</div>
+            <div class="feat-desc">Set I / II / III badges with live Spirit totals</div>
+          </div>
+        </div>
+
+        <div class="feat">
+          <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <div class="feat-body">
+            <div class="feat-title">Exact-Tier Stash Regex</div>
+            <div class="feat-desc">One-click PoE 2 gem &amp; stash search strings</div>
+          </div>
+        </div>
+
+        <div class="feat">
+          <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div class="feat-body">
+            <div class="feat-title">Stat &amp; Res What-If</div>
+            <div class="feat-desc">Toggle gear live to check cap breakpoints</div>
+          </div>
+        </div>
+
+        <div class="feat">
+          <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <div class="feat-body">
+            <div class="feat-title">Anoints, Runes &amp; 12 Langs</div>
+            <div class="feat-desc">Patch 1.0 Emotions, Shopping List, EN / TH+</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-strip">
+        <span class="bright">Chrome &middot; Brave &middot; Edge &middot; Opera GX &middot; Firefox</span>
+        <span class="sep">|</span>
+        <span>MIT &middot; 100% Local</span>
+        <span class="sep">|</span>
+        <span class="gold">ninja.xspectrum.dev</span>
+      </div>
+    </div>
+
+    <div class="telemetry">
+      <div class="tele-head">
+        <span>In-Page Build Telemetry</span>
+        <span class="tag">PoB 2 Decoded</span>
+      </div>
+      <div class="set-row">
+        <div class="set-pill">
+          <span class="set-label"><span class="dot s1"></span>SET I</span>
+          <span class="set-val">60 SP</span>
+        </div>
+        <div class="set-pill">
+          <span class="set-label"><span class="dot s2"></span>SET II</span>
+          <span class="set-val">30 SP</span>
+        </div>
+        <div class="set-pill">
+          <span class="set-label"><span class="dot s3"></span>SET III</span>
+          <span class="set-val">30 SP</span>
+        </div>
+      </div>
+      <div class="res-row">
+        <div class="res-chip"><span class="k fire">F</span><span><span class="v">75%</span><span class="ov">+18</span></span></div>
+        <div class="res-chip"><span class="k cold">C</span><span><span class="v">75%</span><span class="ov">+11</span></span></div>
+        <div class="res-chip"><span class="k light">L</span><span><span class="v">75%</span><span class="ov">+9</span></span></div>
+        <div class="res-chip"><span class="k chaos">Ch</span><span><span class="v">75%</span></span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

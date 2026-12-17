@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NinjaLens for PoE 2</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="NinjaLens" class="brand-icon" />
+        <div>
+          <div class="brand-title">NinjaLens</div>
+          <div class="brand-sub" data-i18n="popup.sub">Path of Exile 2 &bull; poe.ninja QoL</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div id="lang-dropdown" class="lang-dropdown">
+          <button
+            type="button"
+            id="lang-trigger"
+            class="lang-trigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="lang-menu"
+            data-i18n-title="popup.langSwitchTip"
+            title="Switch display language"
+          >
+            <span id="lang-globe-icon" class="lang-icon" aria-hidden="true"></span>
+            <span id="lang-current-label" class="lang-current-label">English</span>
+            <span id="lang-chevron-icon" class="lang-chevron" aria-hidden="true"></span>
+          </button>
+          <div id="lang-menu" class="lang-menu hidden" role="listbox" aria-label="Language" tabindex="-1">
+            <div id="lang-rail" class="lang-rail"></div>
+          </div>
+        </div>
+        <span id="version-badge" class="version-badge">v1.6.0</span>
+      </div>
+    </header>
+
+    <section id="update-banner" class="update-banner hidden" role="status" aria-live="polite">
+      <div class="update-banner-left">
+        <span id="update-banner-icon" class="update-banner-icon" aria-hidden="true"></span>
+        <span id="update-banner-text" class="update-banner-text"></span>
+      </div>
+      <a id="update-banner-link" class="btn btn-gold update-banner-btn" href="#" target="_blank" rel="noreferrer" data-i18n="popup.updateDownload">Download</a>
+    </section>
+
+    <section class="card rate-card">
+      <div class="rate-row">
+        <div>
+          <div class="label-sm" data-i18n="popup.econTitle">Live Economy Cache</div>
+          <div id="econ-rate" class="rate-val" data-i18n="popup.econLoading">Loading rates...</div>
+          <div id="econ-meta" class="meta-sm"></div>
+        </div>
+        <button id="btn-refresh-econ" class="btn btn-gold" data-i18n="popup.refresh" data-i18n-title="popup.refreshTip" title="Refresh poe.ninja economy cache">Refresh</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title" data-i18n="popup.togglesTitle">Feature Toggles</div>
+      <div class="toggle-list">
+        <label class="toggle-item">
+          <span data-i18n="popup.toggleWeaponSets">Weapon Set I / II / III Badges &amp; Filter</span>
+          <input type="checkbox" data-setting="weaponSets" />
+        </label>
+        <label class="toggle-item">
+          <span data-i18n="popup.toggleCopyButtons">1-Click Copy Gem, Group &amp; Stash Regex</span>
+          <input type="checkbox" data-setting="copyButtons" />
+        </label>
+        <label class="toggle-item">
+          <span data-i18n="popup.toggleEquipStrip">Equipment Summary, Stat Breakdown, Anoint &amp; Cost</span>
+          <input type="checkbox" data-setting="equipStrip" />
+        </label>
+        <label class="toggle-item">
+          <span data-i18n="popup.toggleDiffDots">Build Diff Dots vs Pinned My Build</span>
+          <input type="checkbox" data-setting="diffDots" />
+        </label>
+        <label class="toggle-item">
+          <span data-i18n="popup.toggleDualCurrency">Dual-Currency Prices on Economy Pages</span>
+          <input type="checkbox" data-setting="dualCurrency" />
+        </label>
+        <label class="toggle-item">
+          <span data-i18n="popup.toggleFloatingDock">Floating Dock (Compare, Presets, History)</span>
+          <input type="checkbox" data-setting="floatingDock" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div class="section-title" data-i18n="popup.pinnedTitle">My Pinned Build (For Diff)</div>
+        <button id="btn-clear-pin" class="btn-link hidden" data-i18n="popup.clear">Clear</button>
+      </div>
+      <div id="pinned-box" class="pinned-empty" data-i18n="popup.pinnedEmpty">
+        No build pinned yet. Visit your character on poe.ninja and click "Pin Build", or paste a PoB 2 code below.
+      </div>
+      <div class="pob-paste-row">
+        <input id="pob-input" type="text" data-i18n-placeholder="popup.pobPlaceholder" placeholder="Paste PoB 2 import code (eN...)..." />
+        <button id="btn-import-pob" class="btn btn-gold" data-i18n="popup.pin">Pin</button>
+      </div>
+      <div id="pob-status" class="meta-sm"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div class="section-title" data-i18n="popup.presetsTitle">Saved Filter Presets</div>
+        <span id="preset-count" class="count-pill">0</span>
+      </div>
+      <div id="presets-list" class="list-box"></div>
+    </section>
+
+    <footer class="footer">
+      <a href="https://xspectrum.dev/" target="_blank" rel="noreferrer" class="footer-credit">Powered by <span>SpecTruM</span></a>
+      <a href="https://poe.ninja/poe2/builds" target="_blank" rel="noreferrer" data-i18n="popup.openNinja">Open poe.ninja</a>
+    </footer>
+  </div>
+
+  <script src="../data/anoints.js"></script>
+  <script src="../src/icons.js"></script>
+  <script src="../src/i18n.js"></script>
+  <script src="../src/pob-decoder.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
