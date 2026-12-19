@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "NinjaLens for PoE 2",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "homepage_url": "https://ninja.xspectrum.dev/",
   "description": "PoE 2 companion for poe.ninja: Weapon Set Spirit, Stash Regex, Stat/Res What-If, Patch 1.0 Anoints, Runes & 12-language UI.",
   "permissions": [

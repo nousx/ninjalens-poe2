@@ -6,7 +6,7 @@
   /* Live public GitHub release repository */
   const CONFIG = {
     GITHUB_REPO: 'nousx/ninjalens-poe2',
-    DEFAULT_VERSION: 'v1.6.0',
+    DEFAULT_VERSION: 'v1.6.1',
     STORAGE_LANG_KEY: 'ninjalens_web_lang'
   };
 

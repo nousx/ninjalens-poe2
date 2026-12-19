@@ -270,7 +270,7 @@ async function checkForUpdate(force = false) {
   const currentVersion =
     (typeof chrome !== "undefined" && chrome.runtime && typeof chrome.runtime.getManifest === "function"
       ? chrome.runtime.getManifest().version
-      : "") || "1.6.0";
+      : "") || "1.6.1";
   const defaultReleaseUrl = `https://github.com/${GITHUB_REPO}/releases`;
 
   if (!GITHUB_REPO) {
@@ -428,7 +428,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
         sendResponse({
           ok: true,
           hasUpdate: false,
-          currentVersion: "1.6.0",
+          currentVersion: "1.6.1",
         })
       );
     return true;

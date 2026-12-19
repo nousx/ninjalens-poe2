@@ -12,6 +12,17 @@
     hardcore: "Hardcore",
   };
 
+  function resolveLeagueSlug(rawSlug) {
+    const slug = String(rawSlug || "").toLowerCase();
+    if (!slug) return null;
+    if (LEAGUE_SLUG_MAP[slug]) return LEAGUE_SLUG_MAP[slug];
+    // Best-effort title case if future league slug
+    return slug
+      .split("-")
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+  }
+
   function inferLeagueFromUrl(urlStr) {
     try {
       const u = new URL(urlStr || location.href);
@@ -19,13 +30,17 @@
       // /poe2/builds/<leagueSlug>/... or /poe2/economy/<leagueSlug>/...
       const idx = parts.findIndex((p) => p === "builds" || p === "economy");
       if (idx >= 0 && parts[idx + 1]) {
-        const slug = parts[idx + 1].toLowerCase();
-        if (LEAGUE_SLUG_MAP[slug]) return LEAGUE_SLUG_MAP[slug];
-        // Best-effort title case if future league slug
-        return slug
-          .split("-")
-          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-          .join(" ");
+        return resolveLeagueSlug(parts[idx + 1]);
+      }
+      // /poe2/profile/<account>/<leagueSlug>/character/<name>
+      const profIdx = parts.indexOf("profile");
+      if (
+        profIdx >= 0 &&
+        parts[profIdx + 2] &&
+        parts[profIdx + 2].toLowerCase() !== "character" &&
+        parts[profIdx + 3]?.toLowerCase() === "character"
+      ) {
+        return resolveLeagueSlug(parts[profIdx + 2]);
       }
     } catch {
       // fallback

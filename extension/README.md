@@ -1,8 +1,8 @@
-# NinjaLens for PoE 2 (`poe.ninja` QoL Extension) v1.6.0
+# NinjaLens for PoE 2 (`poe.ninja` QoL Extension) v1.6.1
 
 A 100% client-side Chromium & Firefox Manifest V3 extension that adds Path of Exile 2 Quality-of-Life tools directly onto `poe.ninja`.
 
-## Highlights (v1.6.0)
+## Highlights (v1.6.1)
 - **Weapon Set I / II / III Badges & Filter Bar** with per-skill Spirit reservation and Weapon Slot indicators.
 - **12-Language UI with Custom Dropdown Switcher:** English, Deutsch, Español, Français, 日本語, 한국어, Português (Brasil), Русский, ไทย, Türkçe, 简体中文, and 繁體中文.
 - **Stat & Resistance Breakdown + What-If Swap Simulator** separating gear mods from socketed Runes.

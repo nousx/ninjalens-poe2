@@ -478,7 +478,21 @@
   }
 
   function isCharacterPage(url = location.href) {
-    return /\/poe2\/builds\/[^/]+\/character\//i.test(url);
+    return (
+      /\/poe2\/builds\/[^/]+\/character\//i.test(url) ||
+      /\/poe2\/profile\/[^/]+(?:\/[^/]+)?\/character\/[^/?#]+/i.test(url) ||
+      /\/poe2\/pob\/(?!upload(?:\/|$|\?)|create(?:\/|$|\?)|new(?:\/|$|\?))[^/?#]+/i.test(url)
+    );
+  }
+
+  function findPobInput() {
+    const inputs = Array.from(document.querySelectorAll("input"));
+    const isPobVal = (v) => /^e[NJA][A-Za-z0-9+/_=-]{120,}$/.test((v || "").trim());
+    return (
+      inputs.find((i) => /path of building/i.test(i.getAttribute("aria-label") || "") && isPobVal(i.value)) ||
+      inputs.find((i) => isPobVal(i.value)) ||
+      null
+    );
   }
 
   function isBuildsListPage(url = location.href) {
@@ -540,9 +554,33 @@
     try {
       const u = new URL(location.href);
       const parts = u.pathname.split("/").filter(Boolean);
+      const profIdx = parts.indexOf("profile");
       const charIdx = parts.indexOf("character");
-      const account = charIdx >= 0 && parts[charIdx + 1] ? decodeURIComponent(parts[charIdx + 1]) : "";
-      const character = charIdx >= 0 && parts[charIdx + 2] ? decodeURIComponent(parts[charIdx + 2]) : "";
+      const pobIdx = parts.indexOf("pob");
+
+      let account = "";
+      let character = "";
+
+      if (profIdx >= 0 && charIdx > profIdx) {
+        // /poe2/profile/<account>/<league>/character/<character> or /poe2/profile/<account>/character/<character>
+        account = parts[profIdx + 1] ? decodeURIComponent(parts[profIdx + 1]) : "";
+        character = parts[charIdx + 1] ? decodeURIComponent(parts[charIdx + 1]) : "";
+      } else if (charIdx >= 0) {
+        // /poe2/builds/<league>/character/<account>/<character>
+        account = parts[charIdx + 1] ? decodeURIComponent(parts[charIdx + 1]) : "";
+        character = parts[charIdx + 2] ? decodeURIComponent(parts[charIdx + 2]) : "";
+      } else if (pobIdx >= 0 && parts[pobIdx + 1]) {
+        // /poe2/pob/<id>
+        const pobId = decodeURIComponent(parts[pobIdx + 1]);
+        account = "pob";
+        character = `PoB #${pobId}`;
+      }
+
+      if (!character) {
+        const h1Text = (document.querySelector("h1")?.textContent || "").trim();
+        if (h1Text) character = h1Text;
+      }
+
       return {
         account,
         character,
@@ -4083,9 +4121,7 @@
       document.getElementById("ninjalens-preset-bar-host")?.remove();
       document.getElementById("ninjalens-econ-bar-host")?.remove();
 
-      const pobInput = Array.from(document.querySelectorAll("input")).find(
-        (i) => (i.value || "").startsWith("eN") && i.value.length > 200
-      );
+      const pobInput = findPobInput();
 
       if (pobInput) {
         const sig = `${url}::${pobInput.value.slice(0, 48)}::${pobInput.value.length}`;
@@ -4178,9 +4214,7 @@
       if (isCharacterPage()) {
         const skillsSec = document.querySelector("a#skills")?.closest("section");
         const equipSec = document.querySelector("a#equipment")?.closest("section");
-        const pobInput = Array.from(document.querySelectorAll("input")).find(
-          (i) => (i.value || "").startsWith("eN") && i.value.length > 200
-        );
+        const pobInput = findPobInput();
         const curSig = pobInput ? `${location.href}::${pobInput.value.slice(0, 48)}::${pobInput.value.length}` : "";
         const needSkills = skillsSec && !skillsSec.querySelector(".nl-skills-bar") && (state.settings.weaponSets || state.settings.copyButtons);
         const needEquip = equipSec && state.settings.equipStrip && !document.getElementById("ninjalens-equip-strip-host");

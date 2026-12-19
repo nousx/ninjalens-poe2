@@ -4,7 +4,7 @@
 
 [![Website](https://img.shields.io/badge/Website-ninja.xspectrum.dev-d89b44.svg)](https://ninja.xspectrum.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-v1.6.0-1d262f.svg)](extension/manifest.json)
+[![Version](https://img.shields.io/badge/Version-v1.6.1-1d262f.svg)](extension/manifest.json)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-3f4d5a.svg)](extension/manifest.json)
 
 > **Live Website & Interactive Workbench:** [https://ninja.xspectrum.dev](https://ninja.xspectrum.dev/)
@@ -28,16 +28,16 @@ A 100% client-side browser extension for **Path of Exile 2** that upgrades `poe.
 
 | Browser | Engine | Manifest | Package |
 | --- | --- | --- | --- |
-| Google Chrome | Chromium | MV3 | `ninjalens-poe2-v1.6.0-chromium.zip` |
-| Microsoft Edge | Chromium | MV3 | `ninjalens-poe2-v1.6.0-chromium.zip` |
-| Brave / Opera / Vivaldi / Arc | Chromium | MV3 | `ninjalens-poe2-v1.6.0-chromium.zip` |
-| Mozilla Firefox (113+) | Gecko | MV3 | `ninjalens-poe2-v1.6.0-firefox.zip` |
+| Google Chrome | Chromium | MV3 | `ninjalens-poe2-v1.6.1-chromium.zip` |
+| Microsoft Edge | Chromium | MV3 | `ninjalens-poe2-v1.6.1-chromium.zip` |
+| Brave / Opera / Vivaldi / Arc | Chromium | MV3 | `ninjalens-poe2-v1.6.1-chromium.zip` |
+| Mozilla Firefox (113+) | Gecko | MV3 | `ninjalens-poe2-v1.6.1-firefox.zip` |
 
 ## Installation
 
 ### Chromium (Chrome / Edge / Brave / Arc) — Load Unpacked
 
-1. Download and extract `ninjalens-poe2-v1.6.0-chromium.zip` from [GitHub Releases](https://github.com/nousx/ninjalens-poe2/releases) (or use the `extension/` folder from this repo).
+1. Download and extract `ninjalens-poe2-v1.6.1-chromium.zip` from [GitHub Releases](https://github.com/nousx/ninjalens-poe2/releases) (or use the `extension/` folder from this repo).
 2. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
 3. Enable **Developer mode** in the top-right corner.
 4. Click **Load unpacked** and select the extracted folder (containing `manifest.json`).
@@ -45,7 +45,7 @@ A 100% client-side browser extension for **Path of Exile 2** that upgrades `poe.
 
 ### Firefox (113+)
 
-1. Download `ninjalens-poe2-v1.6.0-firefox.zip` from [GitHub Releases](https://github.com/nousx/ninjalens-poe2/releases).
+1. Download `ninjalens-poe2-v1.6.1-firefox.zip` from [GitHub Releases](https://github.com/nousx/ninjalens-poe2/releases).
 2. For temporary testing: open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on...**, and select the `.zip` file (or extracted `manifest.json`).
 3. For persistent installation without AMO signing, use Firefox Developer Edition / Nightly with `xpinstall.signatures.required = false`, or install the signed build once published on AMO.
 
@@ -58,8 +58,8 @@ node scripts/build-zips.mjs
 ```
 
 Outputs:
-- `dist/ninjalens-poe2-v1.6.0-chromium.zip`
-- `dist/ninjalens-poe2-v1.6.0-firefox.zip`
+- `dist/ninjalens-poe2-v1.6.1-chromium.zip`
+- `dist/ninjalens-poe2-v1.6.1-firefox.zip`
 
 ## Privacy & Permissions
 
@@ -70,7 +70,7 @@ Outputs:
 
 ## คู่มือติดตั้งแบบย่อ (ภาษาไทย)
 
-1. ดาวน์โหลดและแตกไฟล์ `ninjalens-poe2-v1.6.0-chromium.zip` จากหน้า Releases (หรือใช้โฟลเดอร์ `extension/` ในโปรเจกต์นี้)
+1. ดาวน์โหลดและแตกไฟล์ `ninjalens-poe2-v1.6.1-chromium.zip` จากหน้า Releases (หรือใช้โฟลเดอร์ `extension/` ในโปรเจกต์นี้)
 2. เปิดหน้า `chrome://extensions` (หรือ `edge://extensions` / `brave://extensions`) แล้วเปิดโหมด **Developer mode** มุมขวาบน
 3. กด **Load unpacked** แล้วเลือกโฟลเดอร์ที่มีไฟล์ `manifest.json`
 4. เปิดหน้า `https://poe.ninja/poe2/builds` หรือ `https://poe.ninja/poe2/economy` ใช้งานได้ทันที โดยรองรับภาษาไทยอัตโนมัติและสลับได้ครบ 12 ภาษาจากทั้ง Popup และ Floating Dock
